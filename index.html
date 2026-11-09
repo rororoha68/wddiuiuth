@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14141a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="두두와 함께!">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>두두와 함께! 포토프레임</title>
+<!-- 스파인 버전은 에디터에서 export한 버전과 맞춰주세요 -->
+<script src="https://cdn.jsdelivr.net/npm/@esotericsoftware/spine-player@4.2.43/dist/iife/spine-player.js"></script>
+<style>
+  :root { --bg:#14141a; --card:#1f1f28; --line:#33333f; --fg:#f4f4f8; --sub:#9a9aab; --accent:#ff5a7a; --safe-b:env(safe-area-inset-bottom,0px); }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; }
+  :root { padding-top:env(safe-area-inset-top,0px); padding-bottom:var(--safe-b); }
+  .app { max-width:460px; margin:0 auto; padding:0 14px 24px; display:flex; flex-direction:column; gap:14px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:12px 0 0; }
+  header h1 { font-size:17px; margin:0; font-weight:700; letter-spacing:-.01em; }
+  .iconbtn { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:16px; display:grid; place-items:center; cursor:pointer; }
+  .hbtns { display:flex; gap:8px; }
+  #banner { display:none; background:#3a2a14; border:1px solid #6b4a1c; color:#ffd9a0; padding:10px 12px; border-radius:10px; font-size:13px; line-height:1.5; }
+  #stage { position:relative; width:100%; aspect-ratio:3/4; background:#0c0c10; overflow:hidden; border-radius:16px; border:1px solid var(--line); touch-action:none; }
+  #video,#photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; }
+  #video.mirror { transform:scaleX(-1); }
+  #sprite { position:absolute; cursor:grab; touch-action:none; aspect-ratio:1/1; }
+  #sprite.sel { outline:1.5px dashed rgba(255,255,255,.55); outline-offset:-1px; }
+  #sprite .spine-player { width:100%; height:100%; }
+  #empty { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(12,12,16,.82); text-align:center; padding:24px; z-index:5; }
+  #empty p { margin:0 0 6px; color:var(--sub); font-size:14px; line-height:1.5; }
+  .btn { background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:12px; padding:12px 16px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.wide { width:100%; max-width:240px; }
+  .bar { display:flex; align-items:center; justify-content:space-around; padding:2px 6px; }
+  .side { display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--sub); font-size:11px; cursor:pointer; background:none; border:0; font-family:inherit; }
+  .side .iconbtn { width:50px; height:50px; font-size:20px; }
+  #shot { width:74px; height:74px; border-radius:50%; background:#fff; border:5px solid var(--accent); box-shadow:0 0 0 3px #fff3 inset; cursor:pointer; }
+  #shot:active { transform:scale(.94); }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; display:grid; gap:10px; }
+  .panel label { display:grid; grid-template-columns:62px 1fr; align-items:center; gap:8px; font-size:13px; color:var(--sub); }
+  select { width:100%; background:#14141a; color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:9px; font-size:14px; font-family:inherit; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  #msg { text-align:center; font-size:13px; color:var(--sub); min-height:1.3em; }
+  #install { display:none; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { padding:8px 13px; border-radius:99px; border:1px solid var(--line); background:#14141a; color:var(--sub); font-size:13px; cursor:pointer; font-family:inherit; }
+  .chip.on { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .notice { margin:0; text-align:center; font-size:12px; line-height:1.6; color:var(--sub); }
+  /* 가이드 시트 */
+  #sheetBg { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; z-index:20; }
+  #sheet { position:fixed; left:0; right:0; bottom:0; max-width:460px; margin:0 auto; background:var(--card); border-radius:20px 20px 0 0; padding:16px 18px calc(18px + var(--safe-b)); max-height:82vh; overflow:auto; }
+  #sheet h2 { margin:0 0 10px; font-size:16px; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .tab { padding:7px 12px; border-radius:99px; border:1px solid var(--line); background:none; color:var(--sub); font-size:13px; cursor:pointer; font-family:inherit; }
+  .tab.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .guide { display:none; font-size:14px; line-height:1.65; }
+  .guide.on { display:block; }
+  .guide ol { padding-left:20px; margin:6px 0 10px; }
+  .guide .note { color:var(--sub); font-size:12.5px; }
+  .guide kbd { background:#14141a; border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-size:12.5px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>✨ 두두와 함께! 포토프레임</h1>
+    <div class="hbtns">
+      <button id="install" class="iconbtn" title="홈 화면에 추가" aria-label="홈 화면에 추가">⬇</button>
+      <button id="help" class="iconbtn" title="사용 방법" aria-label="사용 방법">?</button>
+    </div>
+  </header>
+
+  <div id="banner"></div>
+
+  <div id="stage">
+    <video id="video" playsinline muted></video>
+    <img id="photo" alt="">
+    <div id="sprite"></div>
+    <div id="empty">
+      <p>카메라로 바로 찍거나<br>앨범에서 사진을 골라보세요</p>
+      <button class="btn primary wide" id="emptyCam">📷 카메라로 시작</button>
+      <button class="btn wide" id="emptyAlbum">🖼 앨범에서 선택</button>
+    </div>
+  </div>
+  <div id="msg"></div>
+
+  <div class="bar">
+    <label class="side"><span class="iconbtn">🖼</span>앨범<input id="file" type="file" accept="image/*" hidden></label>
+    <button id="shot" aria-label="촬영"></button>
+    <button class="side" id="btnFlip"><span class="iconbtn">🔄</span>전환</button>
+  </div>
+
+  <div class="panel">
+    <label>캐릭터<select id="selChar"></select></label>
+    <div class="chips" id="animChips"></div><select id="selAnim" hidden></select>
+    <label>크기<input id="scale" type="range" min="20" max="150" value="60"></label>
+    <button class="btn" id="resetAll" type="button">↺ 위치·크기·동작 초기화</button>
+  </div>
+  <button class="btn" id="addHome">📲 홈 화면에 추가하기</button>
+  <p class="notice">※ 이 사이트는 「두두와 함께!」 특전으로 제공되는 페이지이며,<br>추후 전체 공개로 전환될 수 있습니다.</p>
+</div>
+
+<div id="sheetBg"><div id="sheet" role="dialog" aria-modal="true">
+  <h2>사용 방법</h2>
+  <div class="tabs">
+    <button class="tab" data-t="ios">아이폰</button>
+    <button class="tab" data-t="android">안드로이드</button>
+    <button class="tab" data-t="inapp">카톡·인스타</button>
+    <button class="tab" data-t="home">홈 화면 추가</button>
+  </div>
+  <div class="guide" data-t="ios">
+    <ol>
+      <li><b>Safari</b>로 열어주세요. (카톡·인스타 안에서 열렸다면 우측 메뉴의 “Safari로 열기”)</li>
+      <li>“카메라로 시작”을 누르고 카메라 접근을 <b>허용</b>해요.</li>
+      <li>캐릭터를 손가락으로 끌어 위치를 잡고, 크기 슬라이더로 조절해요.</li>
+      <li>가운데 동그란 버튼으로 촬영하면 공유 창이 떠요. <b>“이미지 저장”</b>을 누르면 사진 앱에 저장돼요.</li>
+    </ol>
+    <p class="note">권한을 실수로 거부했다면 설정 → Safari → 카메라 에서 “허용(또는 묻기)”로 바꿔주세요.</p>
+  </div>
+  <div class="guide" data-t="android">
+    <ol>
+      <li><b>Chrome</b>(또는 삼성 인터넷)으로 열어주세요.</li>
+      <li>“카메라로 시작”을 누르고 접근을 <b>허용</b>해요.</li>
+      <li>캐릭터를 끌어서 위치를 잡고, 슬라이더로 크기를 조절해요.</li>
+      <li>촬영 후 공유 창에서 갤러리 저장을 고르거나, 자동 다운로드된 파일을 갤러리에서 확인해요.</li>
+    </ol>
+    <p class="note">카메라가 안 켜지면 주소창 왼쪽 자물쇠 → 권한 → 카메라 허용을 확인해주세요. 그래도 안 되면 “앨범” 버튼으로 사진을 불러와 쓸 수 있어요.</p>
+  </div>
+  <div class="guide" data-t="inapp">
+    <p>카카오톡·인스타그램·네이버 같은 앱 안의 브라우저에서는 <b>카메라나 저장이 막히는 경우</b>가 많아요.</p>
+    <ol>
+      <li>화면 우측 상단(또는 하단)의 <kbd>⋯</kbd> 메뉴를 눌러요.</li>
+      <li>“다른 브라우저로 열기” / “Safari로 열기” / “Chrome으로 열기”를 선택해요.</li>
+    </ol>
+    <p class="note">그래도 어렵다면 “앨범” 버튼은 대부분 앱 안에서도 동작해요.</p>
+  </div>
+  <div class="guide" data-t="home">
+    <p><b>아이폰 (Safari)</b></p>
+    <ol>
+      <li>하단 공유 버튼 <kbd>⬆︎</kbd> 을 눌러요.</li>
+      <li>“홈 화면에 추가”를 선택하고 “추가”를 눌러요.</li>
+    </ol>
+    <p><b>안드로이드 (Chrome)</b></p>
+    <ol>
+      <li>우측 상단 <kbd>⋮</kbd> 메뉴를 눌러요.</li>
+      <li>“홈 화면에 추가” 또는 “앱 설치”를 선택해요.</li>
+    </ol>
+    <p class="note">홈 화면에 추가하면 QR을 다시 찍지 않아도 아이콘으로 바로 열 수 있어요.</p>
+  </div>
+  <button class="btn wide" id="closeSheet" style="margin:14px auto 0;display:block">닫기</button>
+</div></div>
+
+<script>
+// ===== 설정: 본인 에셋 경로에 맞게 수정 =====
+const CONFIG = {
+  characters: {
+    // 캐릭터는 1명(두두). animations 이름은 스파인 에디터의 애니메이션 이름과 정확히 같아야 해요.
+    // animLabels 는 버튼에 보일 이름(선택)이에요.
+    dudu: { name:"두두", skeleton:"assets/dudu/dudu.json", atlas:"assets/dudu/dudu.atlas",
+            animations:["idle","pose1","pose2","pose3"],
+            animLabels:{ idle:"기본", pose1:"포즈 1", pose2:"포즈 2", pose3:"포즈 3" } },
+  },
+  // 굿즈(QR)별 설정: QR에는 짧게 ?k=1 만 넣고, 실제 내용은 여기서 바꾸세요 (인쇄 후에도 수정 가능)
+  goods: {
+    "1": { c:"dudu", a:"idle" },   // 굿즈는 1종이라 번호는 1 하나만 써요
+  },
+  defaultChar:"dudu"
+};
+const Q = new URLSearchParams(location.search); // ?k=1 (굿즈 번호) 또는 ?c=dudu&a=idle&auto=cam
+const K = CONFIG.goods[Q.get("k")];
+if(K) for(const [key,v] of Object.entries(K)) if(!Q.get(key)) Q.set(key,v);
+const $ = id => document.getElementById(id);
+const stage=$("stage"), video=$("video"), photo=$("photo"), sprite=$("sprite"), msg=$("msg");
+let player=null, stream=null, facing="environment", baseMode=null;
+const pos={x:.5,y:.6,size:.6};
+
+// ----- 환경 감지 -----
+const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/.test(ua), inApp=/KAKAOTALK|Instagram|NAVER\(inapp|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua);
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(inApp){ const b=$("banner"); b.style.display="block"; b.innerHTML="⚠️ 앱 안 브라우저에서는 카메라/저장이 안 될 수 있어요. 우측 <b>⋯</b> 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러주세요. <a href='#' id='bannerGuide' style='color:#ffd9a0'>자세히</a>"; }
+if(standalone) $("addHome").style.display="none";
+
+// ----- 가이드 시트 -----
+function openSheet(t){ t=t||(inApp?"inapp":isIOS?"ios":isAndroid?"android":"home");
+  document.querySelectorAll(".tab,.guide").forEach(e=>e.classList.toggle("on",e.dataset.t===t));
+  $("sheetBg").style.display="block"; }
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>openSheet(b.dataset.t));
+$("help").onclick=()=>openSheet();
+$("closeSheet").onclick=()=>$("sheetBg").style.display="none";
+$("sheetBg").onclick=e=>{ if(e.target.id==="sheetBg") $("sheetBg").style.display="none"; };
+document.addEventListener("click",e=>{ if(e.target.id==="bannerGuide"){ e.preventDefault(); openSheet("inapp"); } });
+
+// ----- 홈 화면 추가 -----
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); deferred=e; $("install").style.display="grid"; });
+addEventListener("appinstalled",()=>{ $("addHome").style.display="none"; $("install").style.display="none"; });
+async function addToHome(){
+  if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; return; }
+  openSheet("home");
+}
+$("addHome").onclick=addToHome; $("install").onclick=addToHome;
+
+// ----- 스파인 -----
+for(const [id,c] of Object.entries(CONFIG.characters)) $("selChar").add(new Option(c.name,id));
+$("selChar").value = CONFIG.characters[Q.get("c")] ? Q.get("c") : CONFIG.defaultChar;
+if(Object.keys(CONFIG.characters).length<2) $("selChar").closest("label").style.display="none"; // 캐릭터가 1명이면 선택칸 숨김
+
+function loadChar(){
+  const c=CONFIG.characters[$("selChar").value];
+  sprite.innerHTML=""; player=null; $("selAnim").innerHTML="";
+  c.animations.forEach(a=>$("selAnim").add(new Option(a,a)));
+  if(c.animations.includes(Q.get("a"))) $("selAnim").value=Q.get("a");
+  renderChips(c);
+  try{
+    player=new spine.SpinePlayer(sprite,{
+      jsonUrl:c.skeleton.endsWith(".json")?c.skeleton:undefined,
+      binaryUrl:c.skeleton.endsWith(".skel")?c.skeleton:undefined,
+      atlasUrl:c.atlas, animation:$("selAnim").value,
+      alpha:true, backgroundColor:"#00000000", premultipliedAlpha:true,
+      preserveDrawingBuffer:true, showControls:false, showLoading:false,
+      error:(_,e)=>{ msg.textContent="캐릭터를 불러오지 못했어요 (에셋 경로 확인): "+e; }
+    });
+  }catch(e){ msg.textContent="스파인 초기화 실패: "+e; }
+  layoutSprite();
+}
+function layoutSprite(){
+  sprite.style.width=(pos.size*100)+"%";
+  sprite.style.left=(pos.x*100)+"%"; sprite.style.top=(pos.y*100)+"%";
+  sprite.style.transform="translate(-50%,-50%)";
+}
+$("selChar").onchange=loadChar;
+function renderChips(c){
+  const box=$("animChips"); box.innerHTML="";
+  c.animations.forEach(a=>{
+    const b=document.createElement("button"); b.type="button"; b.className="chip"+(a===$("selAnim").value?" on":"");
+    b.textContent=(c.animLabels&&c.animLabels[a])||a;
+    b.onclick=()=>{ $("selAnim").value=a; $("selAnim").onchange(); };
+    box.appendChild(b);
+  });
+}
+$("selAnim").onchange=()=>{
+  player&&player.setAnimation&&player.setAnimation($("selAnim").value,true);
+  renderChips(CONFIG.characters[$("selChar").value]);
+};
+$("scale").oninput=e=>{ pos.size=e.target.value/100; layoutSprite(); };
+
+// ----- 드래그 + 두 손가락 핀치 -----
+const ptrs=new Map(); let g=null;
+stage.addEventListener("pointerdown",e=>{ if(e.target.closest("#empty")) return; ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY}); stage.setPointerCapture(e.pointerId);
+  sprite.classList.add("sel"); startG(); });
+function startG(){ const p=[...ptrs.values()]; g={x:pos.x,y:pos.y,size:pos.size,p0:p[0],d0:p[1]?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0}; }
+stage.addEventListener("pointermove",e=>{ if(!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const r=stage.getBoundingClientRect(), p=[...ptrs.values()];
+  if(p.length>=2&&g.d0){ pos.size=Math.min(1.5,Math.max(.2,g.size*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/g.d0)); $("scale").value=pos.size*100; }
+  else{ pos.x=Math.min(1,Math.max(0,g.x+(p[0].x-g.p0.x)/r.width)); pos.y=Math.min(1,Math.max(0,g.y+(p[0].y-g.p0.y)/r.height)); }
+  layoutSprite(); });
+const endP=e=>{ ptrs.delete(e.pointerId); if(ptrs.size) startG(); else sprite.classList.remove("sel"); };
+stage.addEventListener("pointerup",endP); stage.addEventListener("pointercancel",endP);
+stage.addEventListener("wheel",e=>{ e.preventDefault(); pos.size=Math.min(1.5,Math.max(.2,pos.size-e.deltaY*.001)); $("scale").value=pos.size*100; layoutSprite(); },{passive:false});
+
+// ----- 카메라 / 앨범 -----
+async function startCam(){
+  stopCam();
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1440},height:{ideal:1920}},audio:false});
+    video.srcObject=stream; await video.play();
+    video.classList.toggle("mirror",facing==="user");
+    video.style.display="block"; photo.style.display="none"; baseMode="video";
+    $("empty").style.display="none"; msg.textContent="캐릭터를 끌어 위치를 잡고 촬영하세요";
+  }catch(e){ msg.textContent="카메라를 켤 수 없어요. 권한을 확인하거나 앨범을 이용해주세요. (? 버튼에 안내가 있어요)"; }
+}
+function stopCam(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+$("emptyCam").onclick=startCam;
+$("btnFlip").onclick=()=>{ facing=facing==="user"?"environment":"user"; startCam(); };
+$("emptyAlbum").onclick=()=>$("file").click();
+$("file").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  stopCam(); video.style.display="none";
+  photo.onload=()=>{ photo.style.display="block"; baseMode="photo"; $("empty").style.display="none"; msg.textContent="캐릭터를 끌어 위치를 잡고 저장하세요"; };
+  photo.src=URL.createObjectURL(f); e.target.value="";
+};
+
+// ----- 촬영 합성 -----
+function drawCover(ctx,src,sw,sh,W,H,mirror){
+  const s=Math.max(W/sw,H/sh), dw=sw*s, dh=sh*s;
+  ctx.save(); if(mirror){ ctx.translate(W,0); ctx.scale(-1,1); }
+  ctx.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh); ctx.restore();
+}
+$("shot").onclick=()=>{
+  if(!baseMode){ msg.textContent="먼저 카메라를 켜거나 사진을 골라주세요"; return; }
+  const W=1080,H=1440, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const ctx=cv.getContext("2d"); ctx.fillStyle="#000"; ctx.fillRect(0,0,W,H);
+  if(baseMode==="video") drawCover(ctx,video,video.videoWidth,video.videoHeight,W,H,facing==="user");
+  else drawCover(ctx,photo,photo.naturalWidth,photo.naturalHeight,W,H,false);
+  const sc=player&&player.canvas;
+  if(sc){ const sr=sprite.getBoundingClientRect(), st=stage.getBoundingClientRect(), k=W/st.width;
+    ctx.drawImage(sc,(sr.left-st.left)*k,(sr.top-st.top)*k,sr.width*k,sr.height*k); }
+  cv.toBlob(b=>{
+    const file=new File([b],"photoframe.png",{type:"image/png"});
+    const dl=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="photoframe.png"; a.click(); msg.textContent="저장했어요! 갤러리/다운로드 폴더를 확인해보세요"; };
+    if(navigator.canShare&&navigator.canShare({files:[file]})) navigator.share({files:[file]}).catch(dl); else dl();
+  },"image/png");
+};
+
+// ----- 초기화: 캐릭터의 위치·크기·동작만 처음 상태로 (사진/카메라는 그대로) -----
+function resetAll(){
+  pos.x=.5; pos.y=.6; pos.size=.6; $("scale").value=60; layoutSprite();
+  const c=CONFIG.characters[$("selChar").value];
+  $("selAnim").value=c.animations.includes(Q.get("a"))?Q.get("a"):c.animations[0];
+  $("selAnim").onchange();
+  msg.textContent="처음 상태로 되돌렸어요";
+}
+$("resetAll").onclick=resetAll;
+
+loadChar();
+if(Q.get("auto")==="cam") $("emptyCam").click();
+</script>
+</body>
+</html>
