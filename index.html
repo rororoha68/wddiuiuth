@@ -49,10 +49,17 @@
   .chip { padding:8px 13px; border-radius:99px; border:1px solid var(--line); background:#14141a; color:var(--sub); font-size:13px; cursor:pointer; font-family:inherit; }
   .chip.on { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
   .notice { margin:0; text-align:center; font-size:12px; line-height:1.6; color:var(--sub); }
+  /* 공지 */
+  #news { position:relative; }
+  #newsDot { display:none; position:absolute; top:1px; right:1px; width:10px; height:10px; border-radius:50%; background:#ff3b30; border:2px solid var(--bg); }
+  #news.new #newsDot { display:block; }
+  #newsList { list-style:none; margin:0; padding:0; font-size:14px; line-height:1.65; }
+  #newsList li { padding:10px 0; border-top:1px solid var(--line); white-space:pre-line; }
+  #newsList small { display:block; color:var(--sub); font-size:12px; }
   /* 가이드 시트 */
-  #sheetBg { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; z-index:20; }
-  #sheet { position:fixed; left:0; right:0; bottom:0; max-width:460px; margin:0 auto; background:var(--card); border-radius:20px 20px 0 0; padding:16px 18px calc(18px + var(--safe-b)); max-height:82vh; overflow:auto; }
-  #sheet h2 { margin:0 0 10px; font-size:16px; }
+  #sheetBg, #newsBg { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; z-index:20; }
+  #sheet, #newsSheet { position:fixed; left:0; right:0; bottom:0; max-width:460px; margin:0 auto; background:var(--card); border-radius:20px 20px 0 0; padding:16px 18px calc(18px + var(--safe-b)); max-height:82vh; overflow:auto; }
+  #sheet h2, #newsSheet h2 { margin:0 0 10px; font-size:16px; }
   .tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
   .tab { padding:7px 12px; border-radius:99px; border:1px solid var(--line); background:none; color:var(--sub); font-size:13px; cursor:pointer; font-family:inherit; }
   .tab.on { background:var(--accent); border-color:var(--accent); color:#fff; }
@@ -69,6 +76,7 @@
     <h1>✨ 두두와 함께! 포토프레임</h1>
     <div class="hbtns">
       <button id="install" class="iconbtn" title="홈 화면에 추가" aria-label="홈 화면에 추가">⬇</button>
+      <button id="news" class="iconbtn" title="공지" aria-label="공지">📢<span id="newsDot"></span></button>
       <button id="help" class="iconbtn" title="사용 방법" aria-label="사용 방법">?</button>
     </div>
   </header>
@@ -100,7 +108,7 @@
     <button class="btn" id="resetAll" type="button">↺ 위치·크기·동작 초기화</button>
   </div>
   <button class="btn" id="addHome">📲 홈 화면에 추가하기</button>
-  <p class="notice">※ 이 사이트는 「두두와 함께!」 특전으로 제공되는 페이지이며,<br>추후 전체 공개로 전환될 수 있습니다.</p>
+  <p class="notice">※ 이 사이트는 「두두와 함께!」 특전으로 제공되는 페이지이며,<br>추후 전체 공개로 전환될 수 있습니다.<br>추후 비정기적으로 업데이트될 예정입니다.</p>
 </div>
 
 <div id="sheetBg"><div id="sheet" role="dialog" aria-modal="true">
@@ -153,7 +161,19 @@
   <button class="btn wide" id="closeSheet" style="margin:14px auto 0;display:block">닫기</button>
 </div></div>
 
+<div id="newsBg"><div id="newsSheet" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+  <h2 id="newsTitle">📢 공지</h2>
+  <ul id="newsList"></ul>
+  <button class="btn wide" id="closeNews" style="margin:14px auto 0;display:block">닫기</button>
+</div></div>
+
 <script>
+// ===== 공지: 업데이트할 때마다 맨 위에 한 줄 추가하세요 =====
+// date 는 실제로 올리는 날짜(YYYY-MM-DD). 그날부터 7일 동안만 빨간 점이 떠요.
+const NEWS = [
+  { date:"2026-12-08", text:"「두두와 함께!」 포토프레임은 추후 비정기적으로 업데이트될 예정이에요." },
+];
+
 // ===== 설정: 본인 에셋 경로에 맞게 수정 =====
 const CONFIG = {
   characters: {
@@ -193,6 +213,23 @@ $("help").onclick=()=>openSheet();
 $("closeSheet").onclick=()=>$("sheetBg").style.display="none";
 $("sheetBg").onclick=e=>{ if(e.target.id==="sheetBg") $("sheetBg").style.display="none"; };
 document.addEventListener("click",e=>{ if(e.target.id==="bannerGuide"){ e.preventDefault(); openSheet("inapp"); } });
+
+// ----- 공지 + 레드닷 -----
+const NEWS_KEY="dudu-news-seen", WEEK=7*24*60*60*1000;
+const latest=NEWS[0], latestId=latest?latest.date+"|"+latest.text:"";
+let seen=""; try{ seen=localStorage.getItem(NEWS_KEY)||""; }catch(e){}
+if(latest && seen!==latestId && Date.now()-new Date(latest.date+"T00:00:00+09:00")<WEEK) $("news").classList.add("new");
+NEWS.forEach(n=>{
+  const li=document.createElement("li"), d=document.createElement("small");
+  d.textContent=n.date.replaceAll("-",".");
+  li.append(d,n.text); $("newsList").appendChild(li);
+});
+$("news").onclick=()=>{
+  $("newsBg").style.display="block"; $("news").classList.remove("new");
+  try{ localStorage.setItem(NEWS_KEY,latestId); }catch(e){}
+};
+$("closeNews").onclick=()=>$("newsBg").style.display="none";
+$("newsBg").onclick=e=>{ if(e.target.id==="newsBg") $("newsBg").style.display="none"; };
 
 // ----- 홈 화면 추가 -----
 let deferred=null;
