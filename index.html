@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="두두와 함께!">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>두두와 함께! 포토프레임</title>
@@ -73,7 +74,7 @@
 <body>
 <div class="app">
   <header>
-    <h1>✨ 두두와 함께! 포토프레임</h1>
+    <h1><img src="assets/icon-192.png" alt="" width="26" height="26" style="border-radius:7px;vertical-align:-6px;margin-right:2px"> 두두와 함께! 포토프레임</h1>
     <div class="hbtns">
       <button id="install" class="iconbtn" title="홈 화면에 추가" aria-label="홈 화면에 추가">⬇</button>
       <button id="news" class="iconbtn" title="공지" aria-label="공지">📢<span id="newsDot"></span></button>
@@ -167,13 +168,8 @@
   <button class="btn wide" id="closeNews" style="margin:14px auto 0;display:block">닫기</button>
 </div></div>
 
+<script src="news.js"></script>
 <script>
-// ===== 공지: 업데이트할 때마다 맨 위에 한 줄 추가하세요 =====
-// date 는 실제로 올리는 날짜(YYYY-MM-DD). 그날부터 7일 동안만 빨간 점이 떠요.
-const NEWS = [
-  { date:"2026-12-08", text:"「두두와 함께!」 포토프레임은 추후 비정기적으로 업데이트될 예정이에요." },
-];
-
 // ===== 설정: 본인 에셋 경로에 맞게 수정 =====
 const CONFIG = {
   characters: {
@@ -216,10 +212,10 @@ document.addEventListener("click",e=>{ if(e.target.id==="bannerGuide"){ e.preven
 
 // ----- 공지 + 레드닷 -----
 const NEWS_KEY="dudu-news-seen", WEEK=7*24*60*60*1000;
-const latest=NEWS[0], latestId=latest?latest.date+"|"+latest.text:"";
+const newsItems=window.NEWS||[], latest=newsItems[0], latestId=latest?latest.date+"|"+latest.text:"";
 let seen=""; try{ seen=localStorage.getItem(NEWS_KEY)||""; }catch(e){}
 if(latest && seen!==latestId && Date.now()-new Date(latest.date+"T00:00:00+09:00")<WEEK) $("news").classList.add("new");
-NEWS.forEach(n=>{
+newsItems.forEach(n=>{
   const li=document.createElement("li"), d=document.createElement("small");
   d.textContent=n.date.replaceAll("-",".");
   li.append(d,n.text); $("newsList").appendChild(li);
