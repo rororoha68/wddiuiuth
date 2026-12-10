@@ -1,0 +1,374 @@
+dudu.png
+size:2048,2047
+filter:Linear,Linear
+pma:true
+arm LD1
+bounds:1387,157,113,151
+offsets:0,7,124,204
+rotate:90
+arm LU1
+bounds:348,246,165,141
+offsets:0,4,165,145
+arm RD1
+bounds:605,1299,143,140
+offsets:23,23,175,166
+arm RU
+bounds:1472,434,159,108
+offsets:0,0,161,108
+rotate:90
+band
+bounds:1908,1038,67,44
+rotate:90
+body D
+bounds:420,749,321,118
+body U
+bounds:1207,1092,308,248
+offsets:5,1,320,249
+rotate:90
+boll L
+bounds:1541,314,126,101
+offsets:6,21,135,127
+boll R
+bounds:1046,426,126,115
+offsets:7,0,133,120
+rotate:90
+cloth L
+bounds:1459,1107,402,493
+offsets:13,0,454,493
+rotate:90
+cloth R
+bounds:1459,1511,534,574
+offsets:0,0,534,602
+rotate:90
+clothband L
+bounds:1908,708,135,109
+clothtip L1
+bounds:515,246,169,126
+rotate:90
+clothtip R1
+bounds:101,13,229,150
+offsets:0,0,229,194
+rotate:90
+clothtip R2
+bounds:1680,581,203,147
+clothtip R3
+bounds:1669,243,194,146
+doll
+bounds:1905,80,86,139
+offsets:0,1,86,140
+rotate:90
+ear
+bounds:1954,1127,112,88
+rotate:90
+ear LB
+bounds:764,249,166,155
+offsets:1,0,167,155
+rotate:90
+ear LF
+bounds:1269,262,164,112
+offsets:0,39,164,151
+rotate:90
+ear RB
+bounds:1107,248,176,160
+offsets:0,0,185,163
+rotate:90
+ear RF
+bounds:1201,428,165,110
+rotate:90
+eye L
+bounds:1661,171,78,70
+offsets:17,3,98,73
+eye R1
+bounds:1904,2,75,76
+offsets:13,10,93,88
+eye R2
+bounds:1954,1404,105,92
+offsets:0,0,105,93
+rotate:90
+eyebrow L1
+bounds:455,1142,36,22
+offsets:0,0,36,24
+rotate:90
+eyebrow R1
+bounds:1908,1005,25,31
+offsets:5,0,30,31
+eyedown L1
+bounds:348,437,82,25
+offsets:0,0,82,26
+rotate:90
+eyedown R1
+bounds:1981,2,76,46
+offsets:0,0,79,108
+rotate:90
+eyelashe DL1
+bounds:427,1141,26,37
+offsets:1,0,27,38
+eyelashe DR1
+bounds:297,7,18,46
+offsets:0,3,19,56
+rotate:90
+eyelashe L1
+bounds:1154,745,104,45
+offsets:0,39,104,84
+rotate:90
+eyelashe LS1
+bounds:377,652,26,14
+offsets:0,4,29,20
+eyelashe R1
+bounds:1795,174,111,67
+offsets:0,35,111,103
+eyelashe RS1
+bounds:1122,664,30,21
+eyelight L1
+bounds:377,668,27,23
+offsets:1,1,29,27
+eyelight R1
+bounds:377,626,24,21
+offsets:0,1,24,24
+rotate:90
+eyeline L1
+bounds:2035,2017,28,10
+rotate:90
+eyeline R1
+bounds:253,3,22,20
+rotate:90
+eyetip L1
+bounds:1935,1021,15,15
+eyetip R1
+bounds:275,3,22,20
+offsets:3,0,25,20
+rotate:90
+face
+bounds:427,869,320,265
+offsets:64,106,460,402
+faceline
+bounds:1201,772,318,252
+offsets:67,103,460,402
+rotate:90
+facepainting L
+bounds:1436,720,50,18
+rotate:90
+facepainting R
+bounds:348,389,46,23
+rotate:90
+fronthair L
+bounds:1740,28,63,141
+offsets:0,24,74,168
+fronthair ML
+bounds:1741,172,52,69
+offsets:0,0,54,69
+fronthair MR
+bounds:1983,235,57,59
+offsets:26,13,83,76
+rotate:90
+fronthair SL
+bounds:1582,417,63,95
+offsets:6,0,73,107
+rotate:90
+fronthair SR
+bounds:1908,168,67,75
+offsets:0,0,72,76
+hand R1
+bounds:1865,245,116,107
+offsets:5,0,121,107
+hat L
+bounds:2,1180,408,601
+offsets:5,9,462,610
+rotate:90
+hat RB
+bounds:1457,730,375,449
+offsets:197,260,572,800
+rotate:90
+hat RF
+bounds:751,1500,545,706
+offsets:111,13,656,800
+rotate:90
+hat RI
+bounds:2,244,275,344
+offsets:174,251,724,695
+rotate:90
+hat UL
+bounds:1201,595,175,233
+offsets:23,0,309,301
+rotate:90
+hat UR
+bounds:568,38,206,166
+offsets:118,117,413,332
+rotate:90
+hattip L1
+bounds:1879,354,147,155
+offsets:0,0,221,155
+rotate:90
+hattip L2
+bounds:1592,14,146,155
+offsets:0,0,221,155
+hattip L3
+bounds:605,1441,144,147
+offsets:0,0,221,149
+hattip R1
+bounds:1383,272,156,159
+hattip R2
+bounds:1313,433,157,160
+hattip R3
+bounds:1443,8,147,147
+offsets:0,0,178,147
+head B
+bounds:2,693,416,314
+head F
+bounds:420,623,316,124
+offsets:53,308,485,456
+horn L
+bounds:1436,595,119,123
+offsets:21,13,146,150
+horn R
+bounds:1557,595,111,121
+offsets:5,9,130,130
+rotate:90
+leg LD1
+bounds:403,37,207,163
+rotate:90
+leg LM1
+bounds:1885,604,158,102
+offsets:0,4,163,106
+leg LU1
+bounds:736,40,205,202
+offsets:0,0,205,217
+rotate:90
+leg RD1
+bounds:940,40,186,205
+leg RM1
+bounds:643,247,168,119
+offsets:4,1,180,120
+rotate:90
+leg RU1
+bounds:1679,391,198,188
+offsets:0,7,198,195
+legblush L1
+bounds:1805,94,98,78
+offsets:0,12,107,91
+legblush R1
+bounds:1805,13,97,79
+offsets:0,3,100,85
+middle B
+bounds:927,422,130,117
+offsets:0,0,152,117
+rotate:90
+middle F
+bounds:605,1136,142,161
+mouth1
+bounds:1154,662,56,30
+offsets:6,6,67,40
+rotate:90
+mouth2
+bounds:1977,175,58,52
+rotate:90
+muffler B
+bounds:2,1009,423,169
+muffler R
+bounds:743,687,409,162
+paint
+bounds:1954,1005,87,120
+pocket L
+bounds:1885,503,99,157
+offsets:0,0,99,165
+rotate:90
+pocket R
+bounds:253,27,215,148
+rotate:90
+ribbon
+bounds:1154,720,23,34
+offsets:32,110,131,144
+rotate:90
+ribbon L
+bounds:1122,562,77,98
+offsets:0,0,77,99
+ribbon LD
+bounds:479,1143,35,114
+offsets:0,0,37,118
+rotate:90
+ribbon R
+bounds:1582,482,95,111
+offsets:0,29,95,140
+ribbon RD
+bounds:1908,819,51,137
+offsets:62,0,146,137
+rotate:90
+sidehair L
+bounds:738,554,131,382
+offsets:47,2,178,384
+rotate:90
+sidehair R
+bounds:2,521,170,373
+offsets:4,8,201,386
+rotate:90
+sidehair RS
+bounds:2,12,97,230
+sidehair UL
+bounds:1207,1402,96,250
+offsets:34,5,130,255
+rotate:90
+sidehair US
+bounds:1954,1241,90,161
+offsets:8,11,134,228
+sidehair UU
+bounds:1983,294,63,58
+offsets:0,1,63,84
+sidetail
+bounds:377,417,204,345
+offsets:2,0,206,345
+rotate:90
+sidetail L
+bounds:724,417,58,135
+sidetail R
+bounds:1387,6,54,149
+offsets:2,0,60,149
+skirt
+bounds:749,851,450,300
+offsets:0,0,456,307
+sticker L
+bounds:921,247,173,184
+rotate:90
+sticker R
+bounds:1541,171,141,118
+rotate:90
+tail D
+bounds:751,1153,345,454
+offsets:4,4,349,458
+rotate:90
+tail U
+bounds:2,1590,747,455
+offsets:19,0,803,455
+tailsticker
+bounds:1128,42,257,204
+x 1
+bounds:1908,872,138,131
+offsets:0,0,138,137
+x 2
+bounds:784,422,141,130
+offsets:5,0,146,130
+
+dudu_2.png
+size:311,205
+filter:Linear,Linear
+pma:true
+eye L2
+bounds:111,2,106,53
+offsets:0,0,107,53
+rotate:90
+fronthair R
+bounds:193,97,106,116
+offsets:0,7,148,143
+rotate:90
+hand L1
+bounds:2,2,106,107
+rotate:90
+muffler L
+bounds:2,110,189,93
+offsets:0,0,189,104
+sidehair SL
+bounds:166,29,66,80
+offsets:0,11,66,91
+rotate:90
+tailband
+bounds:248,15,80,50
+rotate:90
