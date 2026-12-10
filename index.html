@@ -250,9 +250,8 @@ function loadChar(){
   renderChips(c);
   try{
     player=new spine.SpinePlayer(sprite,{
-      jsonUrl:c.skeleton.endsWith(".json")?c.skeleton:undefined,
-      binaryUrl:c.skeleton.endsWith(".skel")?c.skeleton:undefined,
-      atlasUrl:c.atlas, animation:$("selAnim").value,
+      skeleton:c.skeleton,
+      atlas:c.atlas, animation:$("selAnim").value,
       alpha:true, backgroundColor:"#00000000", premultipliedAlpha:true,
       preserveDrawingBuffer:true, showControls:false, showLoading:false,
       error:(_,e)=>{ msg.textContent="캐릭터를 불러오지 못했어요 (에셋 경로 확인): "+e; }
